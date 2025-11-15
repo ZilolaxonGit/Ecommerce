@@ -1,0 +1,74 @@
+E-COMMERCE API ENDPOINTS (REALISTIC PRODUCTION STRUCTURE)
+
+AUTHENTICATION
+---------------------------------------------------------------------
+POST    /api/auth/register/            Create user account ✅
+POST    /api/auth/login/               Obtain JWT tokens ✅
+POST    /api/auth/logout/              Blacklist refresh token ✅
+GET     /api/auth/me/                  Get current logged in user profile ✅
+
+CATEGORIES
+---------------------------------------------------------------------
+GET     /api/categories/               List categories ✅
+GET     /api/categories/{slug}/        Get category details + products ✅
+
+PRODUCTS
+---------------------------------------------------------------------
+GET     /api/products/                 List products (search + filters)✅
+GET     /api/products/{slug}/          Get product details ✅
+GET     /api/products/{slug}/reviews/  List reviews ✅
+POST    /api/products/{slug}/reviews/  Add review ✅
+GET     /api/products/{slug}/related/  Related products ✅
+GET     /api/products/top/             Top rated products ✅
+
+
+CART
+---------------------------------------------------------------------
+GET     /api/cart/                     Get cart items ✅
+POST    /api/cart/add/                 Add product to cart ✅
+PATCH   /api/cart/update/              Update quantity ✅
+DELETE  /api/cart/remove/{item_id}/    Remove item from cart ✅
+DELETE  /api/cart/clear/               Clear cart ✅
+
+
+
+WISHLIST
+---------------------------------------------------------------------
+GET     /api/wishlist/                 View wishlist ✅
+POST    /api/wishlist/add/{product_id}/    Add product to wishlist ✅
+DELETE  /api/wishlist/remove/{product_id}/ Remove product from wishlist ✅
+
+
+
+ADDRESSES (USER SHIPPING ADDRESSES)
+---------------------------------------------------------------------
+GET     /api/addresses/                List addresses ✅
+POST    /api/addresses/                Add new address ✅
+PUT     /api/addresses/{id}/           Update address ✅
+DELETE  /api/addresses/{id}/           Delete address ✅
+
+CHECKOUT & ORDERS
+---------------------------------------------------------------------
+POST    /api/checkout/                 Convert cart to order ✅
+GET     /api/orders/                   List user orders ✅
+GET     /api/orders/{id}/              View order details ✅
+POST    /api/orders/{id}/cancel/       Request order cancellation  ✅
+
+ADMIN PANEL
+---------------------------------------------------------------------
+# PRODUCTS (ADMIN)
+GET     /api/admin/products/           List all products ✅
+POST    /api/admin/products/           Create product ✅
+PUT     /api/admin/products/{id}/      Update product ✅
+PATCH   /api/admin/products/{id}/      Partial update ✅
+DELETE  /api/admin/products/{id}/      Delete product ✅
+
+# CATEGORIES (ADMIN)
+POST    /api/admin/categories/         Create category ✅
+
+# ORDERS (ADMIN)
+GET     /api/admin/orders/             View all orders ✅
+PATCH   /api/admin/orders/{id}/        Update order status ✅
+
+# DASHBOARD STATS
+GET     /api/admin/stats/              Sales analytics dashboard ✅
